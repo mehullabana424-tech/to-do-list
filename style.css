@@ -1,0 +1,276 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+main{
+    min-height: 40%;
+    width: 50%;
+    border: 1px solid white;
+    padding: 30px 50px;
+    border-radius: 15px;
+    color: white;
+}
+input{
+    width: 70%;
+    padding: 5px 15px;
+    outline: none;
+    background: transparent;
+    margin-right: 15px;
+    border-radius: 5px;
+    color: white;
+}
+button{
+    padding: 5px 15px;
+    background-color: darkgreen;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    color: white;
+}
+.list-container{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.list-item{
+    border: 1px solid white;
+    padding: 10px ;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+}
+.btns{
+    display: flex;
+    gap: 40%;
+    font-size: 12px;
+}
+#del{
+    background-color: red;
+} */
+
+ :root {
+    --bg-1: #0f0c29;
+    --bg-2: #1a1744;
+    --bg-3: #24243e;
+    --card: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.14);
+    --text: #f1f1f6;
+    --muted: #a0a0b8;
+    --accent-1: #22c55e;
+    --accent-2: #14b8a6;
+    --danger-1: #ef4444;
+    --danger-2: #f43f5e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.22), transparent 45%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    background-attachment: fixed;
+}
+
+main {
+    width: min(100%, 560px);
+    min-height: 40%;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Input row ---------- */
+.get-task {
+    display: flex;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+input:focus {
+    border-color: var(--accent-1);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+/* ---------- Buttons ---------- */
+button {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ---------- Task list ---------- */
+.list-container {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.list-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-1);
+    border-radius: 14px;
+    word-break: break-word;
+    animation: slideIn 0.35s ease;
+    transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.list-item:hover {
+    transform: translateX(4px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Optional: if your JS adds one of these classes when a task is completed */
+.list-item.done,
+.list-item.completed {
+    opacity: 0.55;
+    border-left-color: var(--muted);
+    text-decoration: line-through;
+}
+
+/* ---------- Item buttons ---------- */
+.btns {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btns button {
+    padding: 7px 14px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+#del,
+.del,
+.delete {
+    background: linear-gradient(135deg, var(--danger-1), var(--danger-2));
+}
+
+#del:hover,
+.del:hover,
+.delete:hover {
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+}
+
+/* ---------- Animation ---------- */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    main {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .get-task {
+        flex-direction: column;
+    }
+
+    .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btns {
+        width: 100%;
+    }
+
+    .btns button {
+        flex: 1;
+    }
+} 
